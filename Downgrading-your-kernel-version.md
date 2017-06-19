@@ -10,7 +10,7 @@ You can find out your kernel version by opening the terminal and running `uname 
 
 # How do I downgrade my kernel version?
 
-Run the following command: `sudo rpi-update 52241088c1da59a359110d39c1875cda56496764` to downgrade to version 4.4.50-v7+. You need to reboot in order for this change to take effect.
+Open the terminal and run the following command: `sudo rpi-update 52241088c1da59a359110d39c1875cda56496764` to downgrade to version 4.4.50-v7+. You need to reboot in order for this change to take effect.
 
 # Is this permanent?
 
