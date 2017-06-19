@@ -11,3 +11,7 @@ You can find out your kernel version by opening the terminal and running `uname 
 # How do I downgrade my kernel version?
 
 Run the following command: `sudo rpi-update 52241088c1da59a359110d39c1875cda56496764` to downgrade to version 4.4.50-v7+. You need to reboot in order for this change to take effect.
+
+# Is this permanent?
+
+No, as soon as the issue in the Linux kernel is resolved you will be able to upgrade your version to the latest without issue. If you are running pi-topOS this will happen via the normal update notification in the dashboard. If you are running another Raspbian-based distro you'll need to lookup the documentation for how you would normally run software updates.
