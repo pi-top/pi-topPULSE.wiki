@@ -18,4 +18,4 @@ This will downgrade your kernel to version 4.4.50-v7+. You need to reboot in ord
 
 # Is this permanent?
 
-No, as soon as the issue in the Linux kernel is resolved you will be able to upgrade your version to the latest without issue. If you are running pi-topOS this will happen via the normal update notification in the dashboard. If you are running another Raspbian-based distro you'll need to lookup the documentation for how you would normally run software updates.
+No, as soon as the issue in the Linux kernel is resolved you will be able to upgrade your version to the latest without issue. This can be either be done immediately by running `rpi-update` or you can wait for it to become available via apt-get or pi-topOS upgrades.
