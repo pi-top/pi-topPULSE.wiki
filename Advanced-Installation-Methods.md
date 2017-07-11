@@ -2,19 +2,19 @@ For those of you who like to get your hands dirty, or don't want a full installa
 
 **NOTE:** _If you are running pi-topOS, you do not need to worry about this - everything is already included!_
 
-### Configuring Raspbian for pi-topPULSE
+## Manually configuring Raspbian for pi-topPULSE
 
-#### Supporting initialisation
+### Supporting initialisation
 
 I2C is required to communicate with the function-enabling IC as part of initialisation. The simplest way to do this is by running `raspi-config`, selecting `Interfacing Options` → `I2C` → Select "Yes" to enabling I2C.
 
-#### LEDs and Microphone (UART/serial)
+### LEDs and Microphone (UART/serial)
 
 The included version of Pyserial on Raspbian on Python 3 does not support custom baud rates, which is required for LEDs to work. Run the `upgrade-python3-pyserial` script in the [manual-install](https://github.com/pi-top/pi-topPULSE/blob/master/manual-install/) folder to update to the latest version of Pyserial.
 
 You will also need to enable UART. The simplest way to do this is by running `raspi-config`, selecting `Interfacing Options` → `Serial` → Select "No" to enabling a login shell accessible over serial  → Select "Yes" for enabling serial port hardware.
 
-#### Speaker (I2S)
+### Speaker (I2S)
     ######################################
     # This section is under construction #
     ######################################
@@ -34,7 +34,7 @@ Download the library files from [here](https://github.com/pi-top/pi-topPULSE/tre
 To use them, you can can either be placed in the same location as any file that you want to run (such as a routine for initialising the device), or inside of a directory that is in your [module search path](https://docs.python.org/2/tutorial/modules.html#the-module-search-path), allowing them to be accessed globally. The simplest places to put them are `/usr/lib/python2.7/dist-packages/ptpulse/` for Python 2 and `/usr/lib/python3/dist-packages/ptpulse/` for Python 3.
 
 
-## Using the software library to initialise pi-topPULSE <a name="initialisation"></a>
+### Using the software library to initialise pi-topPULSE <a name="initialisation"></a>
 
 Once you have placed the library files in a suitable location, you can now initialise the device yourself using the included `configuration.py`.
 
