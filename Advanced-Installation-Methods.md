@@ -2,7 +2,7 @@ For those of you who like to get your hands dirty, or don't want a full installa
 
 **NOTE:** _If you are running pi-topOS, you do not need to worry about this - everything is already included!_
 
-## Manually configuring Raspbian for pi-topPULSE
+## Configuring Raspbian for pi-topPULSE
 
 ### Supporting initialisation
 
@@ -33,8 +33,7 @@ You will also need to enable UART. The simplest way to do this is by running `ra
 Download the library files from [here](https://github.com/pi-top/pi-topPULSE/tree/master/library/ptpulse). 
 To use them, you can can either be placed in the same location as any file that you want to run (such as a routine for initialising the device), or inside of a directory that is in your [module search path](https://docs.python.org/2/tutorial/modules.html#the-module-search-path), allowing them to be accessed globally. The simplest places to put them are `/usr/lib/python2.7/dist-packages/ptpulse/` for Python 2 and `/usr/lib/python3/dist-packages/ptpulse/` for Python 3.
 
-
-### Using the software library to initialise pi-topPULSE <a name="initialisation"></a>
+## Using the software library to manually initialise pi-topPULSE
 
 Once you have placed the library files in a suitable location, you can now initialise the device yourself using the included `configuration.py`.
 
@@ -51,5 +50,7 @@ else:
 **NOTE: this assumes that the library is in a directory called** `ptpulse` **- change in the code as appropriate, if required.**
 
 This function will configure the pi-topPULSE to default values, enabling all functionality.
+
+## Using pi-topPULSE in projects
 
 You are now ready to use the pi-topPULSE! Check out the [examples](https://github.com/pi-top/pi-topPULSE/tree/master/examples) folder to get some inspiration of how you can use it.
