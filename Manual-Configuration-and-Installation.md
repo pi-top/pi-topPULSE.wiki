@@ -6,7 +6,9 @@ For those of you who like to get your hands dirty, or don't want a full installa
 
 ### Supporting initialisation
 
-I2C is required to communicate with the function-enabling IC as part of initialisation. The simplest way to do this is by running `raspi-config`, selecting `Interfacing Options` → `I2C` → Select "Yes" to enabling I2C.
+I2C is required to communicate with the function-enabling IC as part of initialisation.
+
+The simplest way to do this is by running `raspi-config`, selecting `Interfacing Options` → `I2C` → Select "Yes" to enabling I2C.
 
 ### LEDs and Microphone (UART/serial)
 
