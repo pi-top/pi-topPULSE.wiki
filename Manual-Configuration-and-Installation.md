@@ -15,26 +15,16 @@ The included version of Pyserial on Raspbian on Python 3 does not support custom
 You will also need to enable UART. The simplest way to do this is by running `raspi-config`, selecting `Interfacing Options` → `Serial` → Select "No" to enabling a login shell accessible over serial  → Select "Yes" for enabling serial port hardware.
 
 ### Speaker (I2S)
-######################################
-# This section is under construction #
-######################################
+	######################################
+	# This section is under construction #
+	######################################
+
 <!--I2S and volume control configuration can be found as part of the general pi-top peripheral configuration.
 * ENABLING VOLUME CONTROL
 	* `/usr/sbin/alsactl -f /etc/pi-top/.i2s-vol/hifiberry-alsactl.restore restore`
 
 * I2S enable/disable
 	* `pt-i2s`-->
-
-### Making the `ptpulse` Python library accessible
-
-Download the library files from [here](/library/ptpulse@master).
-To use them, you can can either be placed in the same location as any file that you want to run (such as a routine for initialising the device), or inside of a directory that is in your [module search path](docs.python.org/2/tutorial/modules.html#the-module-search-path), allowing them to be accessed globally. The simplest places to put them are `/usr/lib/python2.7/dist-packages/ptpulse/` for Python 2 and `/usr/lib/python3/dist-packages/ptpulse/` for Python 3.
-
-## Using the software library to manually initialise pi-topPULSE
-
-To use them, you can can either be placed in the same location as any file that you want to run (such as a routine for initialising the device), or inside of a directory that is in your [module search path](docs.python.org/2/tutorial/modules.html#the-module-search-path), allowing them to be accessed globally. The simplest places to put them are `/usr/lib/python2.7/dist-packages/ptpulse/` for Python 2 and `/usr/lib/python3/dist-packages/ptpulse/` for Python 3.
-
-## Using the software library to manually initialise pi-topPULSE
 
 ### Making the `ptpulse` Python library accessible
 
