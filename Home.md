@@ -1,3 +1,3 @@
-# Welcome to the pi-topPULSE wiki!
+## Useful Pages
 
-This wiki is intended to serve as a gateway to adding further detail to the implementation and addressing common issues.
+* [[Manual Configuration and Installation]] - A guide to using Python to manually initialise the pi-topSPEAKER.
