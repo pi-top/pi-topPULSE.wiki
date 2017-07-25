@@ -17,16 +17,16 @@ The included version of Pyserial on Raspbian on Python 3 does not support custom
 You will also need to enable UART. The simplest way to do this is by running `raspi-config`, selecting `Interfacing Options` → `Serial` → Select "No" to enabling a login shell accessible over serial  → Select "Yes" for enabling serial port hardware.
 
 ### Speaker (I2S)
-	######################################
-	# This section is under construction #
-	######################################
+I2S enabling/disabling and volume control configuration form part of the [general pi-top peripheral configuration system](https://github.com/pi-top/Peripheral-Configuration).
 
-<!--I2S and volume control configuration can be found as part of the general pi-top peripheral configuration.
-* ENABLING VOLUME CONTROL
-	* `/usr/sbin/alsactl -f /etc/pi-top/.i2s-vol/hifiberry-alsactl.restore restore`
+I2S enabling/disabling can be done via the following commands, followed by a reboot, using [pt-i2s](https://github.com/pi-top/Peripheral-Configuration/blob/master/i2s/pt-i2s):
 
-* I2S enable/disable
-	* `pt-i2s`-->
+		pt-i2s enable
+		pt-i2s disable
+
+Volume control for pi-topPULSE can be enabled by loading soundcard device information with the following command (with a pi-topPULSE connected, and with I2S enabled), followed by a reboot, using [hifiberry-alsactl.restore](https://github.com/pi-top/Peripheral-Configuration/blob/master/i2s/hifiberry-alsactl.restore):
+
+		/usr/sbin/alsactl -f /etc/pi-top/.i2s-vol/hifiberry-alsactl.restore restore
 
 ### Making the `ptpulse` Python library accessible
 
