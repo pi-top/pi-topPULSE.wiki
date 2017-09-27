@@ -41,15 +41,12 @@ Assuming that you have done this correctly, you should be able to initialise the
 
 ```
 from ptpulse import configuration as ptpulsecfg
-from ptcommon.common_ids import DeviceID
 
-ptpulsecfg.initialise(DeviceID.pi_top)
-if ptpulsecfg.enable_device():
+if ptpulsecfg.reset_device_state(True):
 	print("Successfully enabled pi-topPULSE")
 else:
 	print("Failed to enable pi-topPULSE")
 ```
-**NOTE: the pulse needs to know what hardware it is running on for full functionality, hence in the example above the value** `DeviceID.pi_top` **is used.**
 
 **NOTE: this assumes that the library is in a directory called** `ptpulse` **- change in the code as appropriate, if required.**
 
