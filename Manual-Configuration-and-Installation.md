@@ -1,57 +1,116 @@
-For those of you who like to get your hands dirty, or don't want a full installation, we have included some instructions to provide this functionality yourself. Under the hood, this is all that the `pt-pulse` package is doing anyway.
+## Manually Configuring Raspbian for pi-topPULSE
 
-**NOTE:** _If you are running pi-topOS, you do not need to worry about this - everything is already included!_
+**Note:** This is definitely the long way round to get the pi-topPULSE working, and is provided only for interest. If you are running pi-topOS, you do not need to worry about this - everything is already included! If you are running Raspbian, please consult the `readme.md` file [here](https://github.com/pi-top/pi-topPULSE/blob/master/README.md) for the simpler method of enabling the pulse.
 
-## Configuring Raspbian for pi-topPULSE
-
-### Supporting initialisation
+### Enabling I2C
 
 I2C is required to communicate with the function-enabling IC as part of initialisation.
 
 The simplest way to do this is by running `raspi-config`, selecting `Interfacing Options` → `I2C` → Select "Yes" to enabling I2C.
 
-### LEDs and Microphone (UART/serial)
+### Enabling UART/serial for LEDs and Microphone
 
 The included version of Pyserial on Raspbian on Python 3 does not support custom baud rates, which is required for LEDs to work. Run the `upgrade-python3-pyserial` script in the [manual-install](/manual-install/@master) folder to update to the latest version of Pyserial.
 
 You will also need to enable UART. The simplest way to do this is by running `raspi-config`, selecting `Interfacing Options` → `Serial` → Select "No" to enabling a login shell accessible over serial  → Select "Yes" for enabling serial port hardware.
 
-### Speaker (I2S)
-I2S enabling/disabling and volume control configuration form part of the [general pi-top peripheral configuration system](https://github.com/pi-top/Peripheral-Configuration).
+### Configuring Audio Output (Speaker)
 
-I2S enabling/disabling can be done via the following commands, followed by a reboot, using [pt-i2s](https://github.com/pi-top/Peripheral-Configuration/blob/master/i2s/pt-i2s):
+##### Enabling HDMI to I2S on the pi-top v2
 
-		pt-i2s enable
-		pt-i2s disable
+The new pi-top supports an HDMI to I2S audio conversion system which eliminates the need for reconfiguring the operating system to use I2S and then rebooting. To enable this requires reconfiguring the hub. This can be by installing the following library:
 
-Volume control for pi-topPULSE can be enabled by loading soundcard device information with the following command (with a pi-topPULSE connected, and with I2S enabled), followed by a reboot, using [hifiberry-alsactl.restore](https://github.com/pi-top/Peripheral-Configuration/blob/master/i2s/hifiberry-alsactl.restore):
+    sudo apt install python3-pt-common
 
-		/usr/sbin/alsactl -f /etc/pi-top/.i2s-vol/hifiberry-alsactl.restore restore
+Now save the following script to a file, e.g. `/tmp/pt-hdmi-to-i2s`:
+
+    #!/usr/bin/python3
+
+    # Script to configure the new pi-top hub, enabling or disabling the
+    # HDMI to I2S audio conversion.
+
+    from ptcommon.i2c_device import I2CDevice
+    import sys
+
+    AUD__CONFIG = 0xC0
+    AUD__CONFIG__HDMI = 0x01
+    AUD__CONFIG__HPDET = 0x02
+
+    if (len(sys.argv) != 2):
+        print("Usage: " + sys.argv[0] + " <enable|disable>")
+        sys.exit(1)
+    elif (sys.argv[1] == "enable" or sys.argv[1] == "disable"):
+        print("Usage: " + sys.argv[0] + " <enable|disable>")
+        sys.exit(1)
+
+    try:
+        hub = I2CDevice("/dev/i2c-1", 0x10)
+        hub.connect()
+
+        audio_control = hub.read_unsigned_byte(AUD__CONFIG)
+
+        if (sys.argv[1] == "enable"):
+            hub.write_byte(AUD__CONFIG, audio_settings | AUD__CONFIG__HDMI)
+        elif (sys.argv[1] == "disable"):
+            hub.write_byte(AUD__CONFIG, audio_settings & (~AUD__CONFIG__HDMI & 0xFF))
+
+    except Exception as e:
+
+        print("Error communicating with hub: " + str(e))
+
+Make this file executable by running:
+
+    sudo chmod +x /tmp/pt-hdmi-to-i2s
+
+Then run the script as follows:
+
+    sudo /tmp/pt-hdmi-to-i2s enable
+
+**Note:** This will be replaced with a formal method soon!
+
+##### Configuring I2S on the original pi-top (v1) and pi-topCEED
+
+I2S enabling/disabling and volume control configuration form part of the [general pi-top device management system](https://github.com/pi-top/Device-Management), however can be configured manually via the following commands, followed by a reboot, using [pt-i2s](https://github.com/pi-top/Device-Management/blob/master/src/i2s/pt-i2s):
+
+    pt-i2s enable
+    pt-i2s disable
+
+Volume control for pi-topPULSE can be enabled by loading soundcard device information with the following command (with a pi-topPULSE connected, and with I2S enabled), followed by a reboot, using [hifiberry-alsactl.restore](https://github.com/pi-top/Device-Management/blob/master/src/i2s/hifiberry-alsactl.restore):
+
+    /usr/sbin/alsactl -f /etc/pi-top/.i2s-vol/hifiberry-alsactl.restore restore
 
 ### Making the `ptpulse` Python library accessible
 
-Download the library files from [here](https://github.com/pi-top/pi-topPULSE/tree/master/library/ptspeaker).
-To use them, they can either be placed in the same location as any file that you want to run (such as a routine for initialising the device), or inside of a directory that is in your [module search path](https://docs.python.org/2/tutorial/modules.html#the-module-search-path), allowing them to be accessed globally. The simplest places to put them are `/usr/lib/python2.7/dist-packages/ptpulse/` for Python 2 and `/usr/lib/python3/dist-packages/ptpulse/` for Python 3.
+The easiest way to get the pi-topPULSE library is to install the debian package directly:
+
+    sudo apt install python3-pt-pulse
+
+You can also download the library files from this repository and use them locally.
 
 ## Using the software library to manually initialise pi-topPULSE
 
-Once you have placed the library files in a suitable location, you can now initialise the device yourself using the included `configuration.py`.
+Once you have installed the library, you can now initialise the device yourself using the included `configuration.py`. For example:
 
-Assuming that you have done this correctly, you should be able to initialise the pi-topPULSE with a Python program that looks something like this:
 
-```
-from ptpulse import configuration as ptpulsecfg
+    from ptpulse import configuration as ptpulsecfg
 
-if ptpulsecfg.reset_device_state(True):
-	print("Successfully enabled pi-topPULSE")
-else:
-	print("Failed to enable pi-topPULSE")
-```
+    # The pulse library needs to know what hardware it is running on.
+    # For the pi-top v2 use 4, for all other platforms use 1
+    host_device_type = 1
 
-**NOTE: this assumes that the library is in a directory called** `ptpulse` **- change in the code as appropriate, if required.**
+    ptpulsecfg.initialise(host_device_type):
+    enabled, reboot_required, v2_hub_hdmi_to_i2s_required = ptpulsecfg.enable_device()
 
-This function will configure the pi-topPULSE to default values, enabling all functionality.
+    if (reboot_required):
+        print("Reboot required")
+    elif (v2_hub_hdmi_to_i2s_required):
+        print("HDMI to I2S required")
+    elif (enabled):
+        print("Successfully enabled pi-topPULSE")
+    else:
+        print("Failed to enable pi-topPULSE")
+
 
 ## Using pi-topPULSE in projects
- 		 
+
 You are now ready to use the pi-topPULSE! Check out the [examples](/examples@master) folder to get some inspiration of how you can use it.
