@@ -18,7 +18,7 @@ You will also need to enable UART. The simplest way to do this is by running `ra
 
 ##### Enabling HDMI to I2S on the pi-top v2
 
-The new pi-top supports an HDMI to I2S audio conversion system which eliminates the need for reconfiguring the operating system to use I2S and then rebooting. To enable this requires reconfiguring the hub. This can be by installing the following library:
+The new pi-top supports an HDMI to I2S audio conversion system which eliminates the need for reconfiguring the operating system to use I2S and then rebooting. To enable this requires communicating with the hub. This can be by installing the following library:
 
     sudo apt install python3-pt-common
 
