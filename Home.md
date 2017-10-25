@@ -1,3 +1,1 @@
-## Useful Pages
-
-* [[Manual Configuration and Installation]] - A guide to using Python to manually initialise the pi-topSPEAKER.
+All information on this wiki has now been moved into the repository itself.
